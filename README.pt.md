@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-contract-renewal-hero-en-dark.webp">
-  <img src="docs/assets/dsh-contract-renewal-hero-en-light.webp" width="100%" alt="Banner do dsh-contract-renewal: uma barra de janela de renovação por contrato do quickstart (largura = renewal_window_days daquele contrato) sobre um eixo de days_left, com as_of 2026-12-01 como linha vertical — DEMO-MSA-2026-001 venceu há 16 dias (janela de 60), DEMO-NDA-2026-002 vence hoje e está na janela, DEMO-SAAS-2026-003 19 dias restantes numa janela de 60, DEMO-LEASE-2026-004 45 dias restantes mas a janela de 30 já passou, então entra em «N dias», DEMO-SUPPORT-2026-005 a 120 dias e apenas contado (later); contagem 1 / 2 / 1 / 1 de samples/quickstart/expected/result.json">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-en-light.webp" width="100%" alt="Banner do dsh-contract-renewal: uma barra de janela de renovação por contrato do quickstart (largura = renewal_window_days daquele contrato) sobre um eixo de days_left, com as_of 2026-12-01 como linha vertical — DEMO-MSA-2026-001 venceu há 16 dias (janela de 60), DEMO-NDA-2026-002 vence hoje e está na janela, DEMO-SAAS-2026-003 19 dias restantes numa janela de 60, DEMO-LEASE-2026-004 45 dias restantes mas a janela de 30 já passou, então entra em «N dias», DEMO-SUPPORT-2026-005 a 120 dias e apenas contado (later); contagem 1 / 2 / 1 / 1 de samples/quickstart/expected/result.json">
 </picture>
 
 # dsh-contract-renewal
@@ -46,8 +46,8 @@ Em uma frase: mantém um registro local de metadados de contratos (número, cont
 - **Não serve**: analisar PDF/Word de contratos (use `dsh-legal-clause`); receber e deduplicar e-mail (use `dsh-legal-intake`); enviar automaticamente e-mails de renovação ou chamar um OA/CLM; um sistema de contratos multi-inquilino com aprovações e permissões por papel; decidir se um contrato deve ser renovado.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-contract-renewal-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-contract-renewal-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-contract-renewal: o lado de escrita (contract_ingest) valida os 7 campos de contracts.csv — datas ISO estritas, número único sem diferenciar maiúsculas, janela 0–3650, valor com no máximo duas casas — e acrescenta a $DSH_HOME/storages/dsh-contract-renewal/contracts.jsonl (R1, append-only); o lado de leitura calcula days_left = end_date − as_of em dias UTC e aplica quatro testes exclusivos em ordem: days_left < 0 → expired, 0 ≤ days_left ≤ w (renewal_window_days) → in_renewal_window, w < days_left ≤ N (within_days, 90 por padrão) → expiring_soon, > N → apenas counts.later; duas saídas: contract_upcoming devolve os três grupos mais counts (R0) e contract_report grava as 5 linhas em CSV com sha256 / rows / bytes em exports/ (R1)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-contract-renewal: o lado de escrita (contract_ingest) valida os 7 campos de contracts.csv — datas ISO estritas, número único sem diferenciar maiúsculas, janela 0–3650, valor com no máximo duas casas — e acrescenta a $DSH_HOME/storages/dsh-contract-renewal/contracts.jsonl (R1, append-only); o lado de leitura calcula days_left = end_date − as_of em dias UTC e aplica quatro testes exclusivos em ordem: days_left < 0 → expired, 0 ≤ days_left ≤ w (renewal_window_days) → in_renewal_window, w < days_left ≤ N (within_days, 90 por padrão) → expiring_soon, > N → apenas counts.later; duas saídas: contract_upcoming devolve os três grupos mais counts (R0) e contract_report grava as 5 linhas em CSV com sha256 / rows / bytes em exports/ (R1)">
 </picture>
 
 ## Instalação em três passos
@@ -155,9 +155,9 @@ Execute a amostra incluída e confira o arquivo dourado:
 node samples/quickstart/run.mjs --check
 ```
 
-![Saída real de terminal do quickstart do dsh-contract-renewal](docs/assets/quickstart.png)
+![Saída real de terminal do quickstart do dsh-contract-renewal](https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/quickstart.png)
 
-![Saída real de terminal do quickstart do dsh-contract-renewal](docs/assets/dsh-contract-renewal-demo.gif)
+![Saída real de terminal do quickstart do dsh-contract-renewal](https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-demo.gif)
 
 *A versão animada da mesma execução.*
 

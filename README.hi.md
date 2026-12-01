@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-contract-renewal-hero-en-dark.webp">
-  <img src="docs/assets/dsh-contract-renewal-hero-en-light.webp" width="100%" alt="dsh-contract-renewal बैनर: quickstart के हर अनुबंध के लिए एक नवीनीकरण-विंडो पट्टी (चौड़ाई = उस अनुबंध का renewal_window_days), days_left अक्ष पर, बीच में as_of 2026-12-01 की खड़ी रेखा — DEMO-MSA-2026-001 16 दिन पहले समाप्त (60 दिन की विंडो), DEMO-NDA-2026-002 आज ही देय और विंडो के भीतर, DEMO-SAAS-2026-003 19 दिन शेष (60 दिन की विंडो), DEMO-LEASE-2026-004 45 दिन शेष पर 30 दिन की विंडो बीत चुकी इसलिए «N दिनों में», DEMO-SUPPORT-2026-005 120 दिन और केवल गिना जाता है (later); गणना 1 / 2 / 1 / 1, स्रोत samples/quickstart/expected/result.json">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-en-light.webp" width="100%" alt="dsh-contract-renewal बैनर: quickstart के हर अनुबंध के लिए एक नवीनीकरण-विंडो पट्टी (चौड़ाई = उस अनुबंध का renewal_window_days), days_left अक्ष पर, बीच में as_of 2026-12-01 की खड़ी रेखा — DEMO-MSA-2026-001 16 दिन पहले समाप्त (60 दिन की विंडो), DEMO-NDA-2026-002 आज ही देय और विंडो के भीतर, DEMO-SAAS-2026-003 19 दिन शेष (60 दिन की विंडो), DEMO-LEASE-2026-004 45 दिन शेष पर 30 दिन की विंडो बीत चुकी इसलिए «N दिनों में», DEMO-SUPPORT-2026-005 120 दिन और केवल गिना जाता है (later); गणना 1 / 2 / 1 / 1, स्रोत samples/quickstart/expected/result.json">
 </picture>
 
 # dsh-contract-renewal
@@ -46,8 +46,8 @@ dsh plugin --profile <profile> add dsh-contract-renewal
 - **उपयुक्त नहीं**: अनुबंध के PDF/Word पढ़ना (इसके लिए `dsh-legal-clause`); ईमेल प्राप्त करना और डुप्लिकेट हटाना (इसके लिए `dsh-legal-intake`); स्वचालित नवीनीकरण मेल भेजना या OA/CLM कॉल करना; अनुमोदन और भूमिका-आधारित अनुमतियों वाला बहु-किरायेदार अनुबंध सिस्टम; यह तय करना कि किसी अनुबंध का नवीनीकरण होना चाहिए या नहीं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-contract-renewal-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-contract-renewal-flow-v5-light.svg" width="100%" alt="dsh-contract-renewal संरचना: लेखन पक्ष (contract_ingest) contracts.csv के 7 फ़ील्ड जाँचता है — सख्त ISO तिथियाँ, केस-असंवेदी अद्वितीय संख्या, विंडो 0–3650, राशि अधिकतम दो दशमलव — और $DSH_HOME/storages/dsh-contract-renewal/contracts.jsonl में जोड़ता है (R1, append-only); पठन पक्ष days_left = end_date − as_of को UTC दिनों में निकालकर चार क्रमिक अनन्य परीक्षण लगाता है: days_left < 0 → expired, 0 ≤ days_left ≤ w (renewal_window_days) → in_renewal_window, w < days_left ≤ N (within_days, डिफ़ॉल्ट 90) → expiring_soon, > N → केवल counts.later; दो निर्गम: contract_upcoming तीन समूह और counts देता है (R0), contract_report सभी 5 पंक्तियाँ sha256 / rows / bytes के साथ exports/ में CSV लिखता है (R1)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-flow-v5-light.svg" width="100%" alt="dsh-contract-renewal संरचना: लेखन पक्ष (contract_ingest) contracts.csv के 7 फ़ील्ड जाँचता है — सख्त ISO तिथियाँ, केस-असंवेदी अद्वितीय संख्या, विंडो 0–3650, राशि अधिकतम दो दशमलव — और $DSH_HOME/storages/dsh-contract-renewal/contracts.jsonl में जोड़ता है (R1, append-only); पठन पक्ष days_left = end_date − as_of को UTC दिनों में निकालकर चार क्रमिक अनन्य परीक्षण लगाता है: days_left < 0 → expired, 0 ≤ days_left ≤ w (renewal_window_days) → in_renewal_window, w < days_left ≤ N (within_days, डिफ़ॉल्ट 90) → expiring_soon, > N → केवल counts.later; दो निर्गम: contract_upcoming तीन समूह और counts देता है (R0), contract_report सभी 5 पंक्तियाँ sha256 / rows / bytes के साथ exports/ में CSV लिखता है (R1)">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -155,9 +155,9 @@ dsh plugin --profile <profile> add dsh-contract-renewal
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-contract-renewal quickstart का वास्तविक टर्मिनल आउटपुट](docs/assets/quickstart.png)
+![dsh-contract-renewal quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/quickstart.png)
 
-![dsh-contract-renewal quickstart का वास्तविक टर्मिनल आउटपुट](docs/assets/dsh-contract-renewal-demo.gif)
+![dsh-contract-renewal quickstart का वास्तविक टर्मिनल आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 
