@@ -11,7 +11,7 @@
 
 A local-only contract expiry register for DeepSeek Harness: seven fields per row, three mutually exclusive groups, remaining days at a glance — date and registry arithmetic only, with no contract parsing, no reminders and no network.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -293,7 +293,7 @@ Public/synthetic fixtures live in `samples/quickstart/`; `ACCEPTANCE.csv` record
 | Platforms | All; local files only |
 | Data | No network, no model call, no upload |
 
-Current version `0.2.4`, 24 tests passing (`node --test test/*.test.mjs`).
+Current version `0.2.5`, 24 tests passing (`node --test test/*.test.mjs`).
 
 ## Ecosystem & quality
 
