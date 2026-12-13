@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: remove the duplicated `परिवार और आभार` section from `README-hi.md`, restoring the same 18 H2 sections as the other four languages and moving the family roster before the license. No code/API change.
+
 ## [0.2.9] - 2026-12-13
 
 ### Changed

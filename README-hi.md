@@ -328,14 +328,6 @@ Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `contract`, `renewa
 
 - [@PerryLink](https://github.com/PerryLink) — निर्माता और अनुरक्षक: अनुबंध रजिस्ट्री और UTC तिथि इंजन, तीन अनन्य समूह, CSV निर्यात और पथ-सुरक्षा, quickstart गोल्डन नमूना और पाँच-भाषा दस्तावेज़।
 
-## लाइसेंस
-
-[LICENSE](LICENSE) (Apache License 2.0) © 2026 dsh-contract-renewal contributors. `NOTICE` भी देखें।
-
-<p align="center"><sub>Apache-2.0 · समुदाय प्लगइन, DeepSeek से संबद्ध नहीं।</sub></p>
-
-## परिवार और आभार
-
 <details>
 <summary>सभी प्लगइन खोलें</summary>
 
@@ -442,3 +434,9 @@ Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `contract`, `renewa
 | **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
 
 </details>
+
+## लाइसेंस
+
+[LICENSE](LICENSE) (Apache License 2.0) © 2026 dsh-contract-renewal contributors. `NOTICE` भी देखें।
+
+<p align="center"><sub>Apache-2.0 · समुदाय प्लगइन, DeepSeek से संबद्ध नहीं।</sub></p>
