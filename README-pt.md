@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-en-light.webp" width="100%" alt="Banner do dsh-contract-renewal: uma barra de janela de renovação por contrato do quickstart (largura = renewal_window_days daquele contrato) sobre um eixo de days_left, com as_of 2026-12-01 como linha vertical — DEMO-MSA-2026-001 venceu há 16 dias (janela de 60), DEMO-NDA-2026-002 vence hoje e está na janela, DEMO-SAAS-2026-003 19 dias restantes numa janela de 60, DEMO-LEASE-2026-004 45 dias restantes mas a janela de 30 já passou, então entra em «N dias», DEMO-SUPPORT-2026-005 a 120 dias e apenas contado (later); contagem 1 / 2 / 1 / 1 de samples/quickstart/expected/result.json">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado das ferramentas dsh-contract-renewal: as chamadas contract_ingest ×3, contract_upcoming e contract_report na interface web do DeepSeek Harness, com o cartão contract_upcoming expandido a mostrar as_of 2026-12-01 / within_days 90 e os três grupos de vencimento">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web dos resultados das ferramentas de renovação de contratos — três contratos registados, projetados a 2026-12-01 (1 vencido, 1 na sua janela de renovação, 1 a menos de 90 dias), e exportados para CSV. A sessão é um fixture construído a partir da saída real e carregado pelo host, não um mockup.</sub>
 
 # dsh-contract-renewal
 
@@ -293,7 +294,7 @@ Os fixtures públicos/sintéticos ficam em `samples/quickstart/`; o `ACCEPTANCE.
 | Plataformas | Todas; apenas arquivos locais |
 | Dados | Sem rede, sem chamada de modelo, sem upload |
 
-Versão atual `0.2.1`, 24 testes passando (`node --test test/*.test.mjs`).
+Versão atual `0.2.9`, 24 testes passando (`node --test test/*.test.mjs`).
 
 ## Ecossistema e qualidade
 
@@ -317,7 +318,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-As imagens do README são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): o hero desenha os cinco contratos de exemplo como faixas de janela de renovação com Pillow, a figura de estrutura é SVG escrito à mão com a escada de quatro grupos, e cada número vem do golden do quickstart `samples/quickstart/expected/result.json`; as versões clara e escura podem ser regeradas quando necessário. `docs/assets/quickstart.png` é uma mockup ilustrativo (saída real renderizada) capturada e é mantida junto com `docs/assets/quickstart.log`.
+A figura de estrutura continua a ser gerada por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — SVG escrito à mão com a escada de quatro grupos, e cada número vem do golden do quickstart `samples/quickstart/expected/result.json`; as versões clara e escura podem ser regeradas quando necessário. **O hero é agora uma captura real**, `docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png`, obtida com Playwright depois de a interface web do DSH dsh-v0.3.0-rc.1 renderizar uma sessão com saída real das ferramentas criada pela pipeline em `00-live/fleet-2026-12-13/assets/toolview-capture/` num `DSH_HOME` isolado. O banner legado e a figura de estrutura ficam em `docs/assets/` para ligações externas; `docs/assets/quickstart.png` é uma captura real e é mantida junto com `docs/assets/quickstart.log`.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `contract`, `renewal`, `expiry`, `legal`, `csv`, `perrylink`
 

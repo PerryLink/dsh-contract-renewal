@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-en-light.webp" width="100%" alt="dsh-contract-renewal बैनर: quickstart के हर अनुबंध के लिए एक नवीनीकरण-विंडो पट्टी (चौड़ाई = उस अनुबंध का renewal_window_days), days_left अक्ष पर, बीच में as_of 2026-12-01 की खड़ी रेखा — DEMO-MSA-2026-001 16 दिन पहले समाप्त (60 दिन की विंडो), DEMO-NDA-2026-002 आज ही देय और विंडो के भीतर, DEMO-SAAS-2026-003 19 दिन शेष (60 दिन की विंडो), DEMO-LEASE-2026-004 45 दिन शेष पर 30 दिन की विंडो बीत चुकी इसलिए «N दिनों में», DEMO-SUPPORT-2026-005 120 दिन और केवल गिना जाता है (later); गणना 1 / 2 / 1 / 1, स्रोत samples/quickstart/expected/result.json">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png" width="100%" alt="dsh-contract-renewal के वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में contract_ingest ×3, contract_upcoming और contract_report कॉल, खुले contract_upcoming कार्ड में as_of 2026-12-01 / within_days 90 और तीन देयता समूह">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): अनुबंध-नवीनीकरण टूल-परिणामों का Web UI रेंडर — तीन अनुबंध पंजीकृत, 2026-12-01 पर प्रक्षेपित (1 समाप्त, 1 नवीनीकरण विंडो में, 1 90 दिनों के भीतर देय), फिर CSV निर्यात। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-contract-renewal
 
@@ -293,7 +294,7 @@ later:   DEMO-SUPPORT-2026-005 2027-03-31 (120 days) — केवल counts.lat
 | प्लेटफ़ॉर्म | सभी; केवल लोकल फ़ाइलें |
 | डेटा | नेटवर्क नहीं, मॉडल कॉल नहीं, अपलोड नहीं |
 
-वर्तमान संस्करण `0.2.1`, 24 परीक्षण पास (`node --test test/*.test.mjs`)।
+वर्तमान संस्करण `0.2.9`, 24 परीक्षण पास (`node --test test/*.test.mjs`)।
 
 ## पारिस्थितिकी और गुणवत्ता
 
@@ -317,7 +318,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनती हैं: बैनर में पाँच नमूना अनुबंध Pillow से नवीनीकरण-विंडो पट्टियों के रूप में बनते हैं, संरचना चित्र हाथ से लिखा SVG चार श्रेणियों की सीढ़ी है, और हर संख्या quickstart गोल्डन `samples/quickstart/expected/result.json` से पढ़ी जाती है; हल्का और गहरा दोनों संस्करण कभी भी दोबारा चलाए जा सकते हैं। `docs/assets/quickstart.png` वास्तविक रन का कैप्चर है और `docs/assets/quickstart.log` के साथ रखा गया है।
+संरचना चित्र अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनता है — हाथ से लिखा SVG, चार श्रेणियों की सीढ़ी, और हर संख्या quickstart गोल्डन `samples/quickstart/expected/result.json` से पढ़ी जाती है; हल्का और गहरा दोनों संस्करण कभी भी दोबारा चलाए जा सकते हैं। **hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png`, जिसे DSH dsh-v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया। पुराना hero बैनर और संरचना चित्र बाहरी लिंक के लिए `docs/assets/` में रहते हैं; `docs/assets/quickstart.png` वास्तविक रन का कैप्चर है और `docs/assets/quickstart.log` के साथ रखा गया है।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `contract`, `renewal`, `expiry`, `legal`, `csv`, `perrylink`
 

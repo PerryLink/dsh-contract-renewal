@@ -12,5 +12,103 @@
     "log_sha256": "6428cc1b61f6b8350e6464b2265dc5c07e551eed12d30f7f888c2fcecf01e223",
     "image_sha256": "222d92ababeb687c32e28e3fe403249c9907ac303d266dd6bdd824ab2d00a3fe",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-contract-renewal real tool-result card: the contract_ingest ×3 / contract_upcoming / contract_report calls in the DeepSeek Harness Web UI",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the contract-renewal tool results from a fixture session built with the tools' real output (24-test plugin; three contracts registered, projected as of 2026-12-01: 1 expired, 1 in renewal window, 1 within 90 days, CSV exported). Not a mockup.",
+    "real": true,
+    "illustrative": false,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T11:41:07Z",
+    "viewport": "1440x900",
+    "session_fixture": "toolview session fixture (session.v4.jsonl) materialized by 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs into an isolated DSH_HOME after validation through the shipped v4 reader restoreReleasedV4Artifact; rebuilt byte-for-byte from `session_spec` below with make-session.mjs",
+    "session_id": "toolview-contract-20261213",
+    "session_spec": {
+      "id": "toolview-contract-20261213",
+      "cwd": "/mnt/d/Projects/dsh/plugins/dsh-contract-renewal",
+      "prompt": "把这三份合同登记进来：DEMO-MSA-2026-001、DEMO-SAAS-2026-003、DEMO-LEASE-2026-004；然后按 2026-12-01 看已过期 / 续签窗口 / 90 天内到期，再导出 CSV。",
+      "steps": [
+        {
+          "tool": "contract_ingest",
+          "args": {
+            "contract_no": "DEMO-MSA-2026-001",
+            "counterparty": "华东合成制造有限公司, 上海分公司",
+            "start_date": "2026-01-01",
+            "end_date": "2026-11-15",
+            "renewal_window_days": 60,
+            "owner": "王敏",
+            "amount": 128000
+          },
+          "result": "registered DEMO-MSA-2026-001 (registry total 1)"
+        },
+        {
+          "tool": "contract_ingest",
+          "args": {
+            "contract_no": "DEMO-SAAS-2026-003",
+            "counterparty": "云杉软件服务有限公司",
+            "start_date": "2026-03-01",
+            "end_date": "2026-12-20",
+            "renewal_window_days": 60,
+            "owner": "陈晨",
+            "amount": 48600.5
+          },
+          "result": "registered DEMO-SAAS-2026-003 (registry total 2)"
+        },
+        {
+          "tool": "contract_ingest",
+          "args": {
+            "contract_no": "DEMO-LEASE-2026-004",
+            "counterparty": "远洋置业有限公司",
+            "start_date": "2026-01-01",
+            "end_date": "2027-01-15",
+            "renewal_window_days": 30,
+            "owner": "赵磊",
+            "amount": 240000
+          },
+          "result": "registered DEMO-LEASE-2026-004 (registry total 3)"
+        },
+        {
+          "tool": "contract_upcoming",
+          "args": {
+            "as_of": "2026-12-01",
+            "within_days": 90
+          },
+          "result": "as of 2026-12-01: 1 expired / 1 in renewal window / 1 within 90d"
+        },
+        {
+          "tool": "contract_report",
+          "args": {
+            "as_of": "2026-12-01",
+            "within_days": 90,
+            "filename": "contracts-2026-12-01.csv"
+          },
+          "result": "CSV 3 row(s) -> /tmp/tv-b-work/dshhome/storages/dsh-contract-renewal/exports/contracts-2026-12-01.csv"
+        }
+      ],
+      "finalText": "登记了 3 份合同；按 2026-12-01 看：1 份已过期、1 份在续签窗口内、1 份 90 天内到期，CSV 已导出。",
+      "createdAt": 1797129000000,
+      "title": "合同到期看板（真实样例）"
+    },
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-contract-20261213 contract_upcoming docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png <facts.json>",
+    "selectors": {
+      "tool_card": "[data-tool=\"contract_upcoming\"]",
+      "card_state_ok": "[data-tool=\"contract_upcoming\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"contract_upcoming\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"contract_upcoming\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"contract_upcoming\"",
+      "input JSON shows as_of 2026-12-01 and within_days 90",
+      "output contains \"as of 2026-12-01: 1 expired / 1 in renewal window / 1 within 90d\"",
+      "turn renders 5 tool calls: contract_ingest ×3, contract_upcoming, contract_report",
+      "final assistant text reports the three buckets and the CSV export"
+    ],
+    "image_sha256": "d976700564622052139139b2e2901fe4a00174936e6a6897d4d18cbf207cec70",
+    "image_bytes": 111982
   }
 ]

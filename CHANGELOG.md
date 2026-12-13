@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `contract_ingest` ×3 / `contract_upcoming` / `contract_report` output (24 tests pass; as of 2026-12-01: 1 expired, 1 in renewal window, 1 within 90 days). `screenshots.json` records the capture as `real: true` together with the session fixture, generation command, selectors and assertions. README notes are synced to the real capture and the old generated banner/flow/demo images stay in `docs/assets/` for external deep links. No code/API change.
+- Docs: the five-language README version lines were stale (0.2.7 in the Chinese/English editions, 0.2.1 in the Spanish/Portuguese/Hindi editions) after v0.2.8 bumped `package.json` without the READMEs; all five now state 0.2.9, which also restores `node scripts/lint.mjs`.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed

@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-hero-zh-light.webp" width="100%" alt="dsh-contract-renewal 横幅：五份 quickstart 合同各画一条续签窗口条（宽度 = 该合同的 renewal_window_days），竖线是 as_of 2026-12-01 —— DEMO-MSA-2026-001 已过期 16 天（窗口 60 天），DEMO-NDA-2026-002 到期当天、落在窗口内，DEMO-SAAS-2026-003 剩 19 天（窗口 60 天）在窗口内，DEMO-LEASE-2026-004 剩 45 天但 30 天窗口已过、归入 N 天内，DEMO-SUPPORT-2026-005 剩 120 天只进 counts.later；合计 1 / 2 / 1 / 1，数据取自 samples/quickstart/expected/result.json">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png" width="100%" alt="dsh-contract-renewal 真实工具结果卡片：DeepSeek Harness Web UI 中 contract_ingest ×3、contract_upcoming 与 contract_report 的工具调用列表，展开的 contract_upcoming 卡片显示输入 as_of 2026-12-01 / within_days 90 与三组到期统计">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对合同到期工具结果的真实渲染——三份合同登记后按 2026-12-01 投影（1 份已过期、1 份在续签窗口、1 份 90 天内到期），随后导出 CSV。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-contract-renewal
 
@@ -293,7 +294,7 @@ profile patch 示例（没有 config 段，只有身份行）：
 | 平台 | 全平台；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
 
-当前版本 `0.2.7`，24 项测试通过（`node --test test/*.test.mjs`）。
+当前版本 `0.2.9`，24 项测试通过（`node --test test/*.test.mjs`）。
 
 ## 生态与质量
 
@@ -317,7 +318,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：hero 用 Pillow 把五份样例合同画成续签窗口泳道，结构图是手写 SVG 的四档判定阶梯；数字直接读自 quickstart 金标 `samples/quickstart/expected/result.json`，深浅双版，可重复执行；`docs/assets/quickstart.png` 为真实运行截图，配合 `docs/assets/quickstart.log` 一并保留。
+结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——手写 SVG 的四档判定阶梯；数字直接读自 quickstart 金标 `samples/quickstart/expected/result.json`，深浅双版，可重复执行。**hero 已换成真实截图** `docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH dsh-v0.3.0-rc.1 Web UI 渲染并交给 Playwright 截图。程序生成的旧 hero 横幅与结构图保留在 `docs/assets/` 供外链使用；`docs/assets/quickstart.png` 为真实运行截图，配合 `docs/assets/quickstart.log` 一并保留。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `contract`, `renewal`, `expiry`, `legal`, `csv`, `perrylink`
 
