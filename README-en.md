@@ -159,6 +159,8 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-contract-renewal quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *The animated version of the same run.*
 
 The sample is five synthetic `DEMO-*` contracts with `as_of=2026-12-01` and `within_days=90`:
@@ -171,7 +173,7 @@ soon:    DEMO-LEASE-2026-004 2027-01-15 (45 days, window 30)
 later:   DEMO-SUPPORT-2026-005 2027-03-31 (120 days) — later only
 ```
 
-`samples/quickstart/expected/result.json` is the real stdout of `node samples/quickstart/run.mjs --json`, not hand-written; the screenshot is the real terminal output of `--check` (raw log in [`docs/assets/quickstart.log`](docs/assets/quickstart.log)).
+`samples/quickstart/expected/result.json` is the real stdout of `node samples/quickstart/run.mjs --json`, not hand-written; the screenshot is the illustrative terminal-output render of `--check` (raw log in [`docs/assets/quickstart.log`](docs/assets/quickstart.log)).
 
 Two counterparties in the sample deliberately contain a comma and a quote — `Northwind "APAC" Ltd.` and a Chinese company name with an embedded comma — to exercise both CSV escapes; re-registering the first contract returns `E_CONTRACT_DUPLICATE`.
 
@@ -293,7 +295,7 @@ Public/synthetic fixtures live in `samples/quickstart/`; `ACCEPTANCE.csv` record
 | Platforms | All; local files only |
 | Data | No network, no model call, no upload |
 
-Current version `0.2.6`, 24 tests passing (`node --test test/*.test.mjs`).
+Current version `0.2.7`, 24 tests passing (`node --test test/*.test.mjs`).
 
 ## Ecosystem & quality
 

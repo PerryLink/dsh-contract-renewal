@@ -317,7 +317,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): el hero dibuja los cinco contratos de ejemplo como carriles de ventana de renovación con Pillow, la figura de estructura es SVG escrito a mano con la escalera de cuatro grupos, y cada número se lee del golden del quickstart `samples/quickstart/expected/result.json`; las variantes clara y oscura se pueden regenerar cuando haga falta. `docs/assets/quickstart.png` es una ejecución real capturada y se conserva junto con `docs/assets/quickstart.log`.
+Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): el hero dibuja los cinco contratos de ejemplo como carriles de ventana de renovación con Pillow, la figura de estructura es SVG escrito a mano con la escalera de cuatro grupos, y cada número se lee del golden del quickstart `samples/quickstart/expected/result.json`; las variantes clara y oscura se pueden regenerar cuando haga falta. `docs/assets/quickstart.png` es una mockup ilustrativo (salida real renderizada) capturada y se conserva junto con `docs/assets/quickstart.log`.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `contract`, `renewal`, `expiry`, `legal`, `csv`, `perrylink`
 

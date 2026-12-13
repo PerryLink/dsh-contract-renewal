@@ -159,7 +159,7 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-contract-renewal quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-contract-renewal/main/docs/assets/dsh-contract-renewal-demo.gif)
 
-*同一段真实运行的动图版本。*
+*同一段命令输出的示意动图版本（Illustrative mockup）。*
 
 样例是 5 份合成合同（`DEMO-*`，无真实主体/金额），`as_of=2026-12-01`、`within_days=90`：
 
@@ -171,7 +171,7 @@ soon:    DEMO-LEASE-2026-004 2027-01-15 (45 days, window 30)
 later:   DEMO-SUPPORT-2026-005 2027-03-31 (120 days) — 只在 counts.later
 ```
 
-金标 `samples/quickstart/expected/result.json` 由 `node samples/quickstart/run.mjs --json` 真实产生，不是手写；截图就是 `--check` 的真实终端输出（原始日志见 [`docs/assets/quickstart.log`](docs/assets/quickstart.log)）。
+金标 `samples/quickstart/expected/result.json` 由 `node samples/quickstart/run.mjs --json` 真实产生，不是手写；截图就是 `--check` 的终端输出示意渲染（原始日志见 [`docs/assets/quickstart.log`](docs/assets/quickstart.log)）。
 
 样例里的对方名称故意包含逗号和引号（`华东合成制造有限公司, 上海分公司`、`Northwind "APAC" Ltd.`），用来验证 CSV 两种转义；重复登记第一份合同会返回 `E_CONTRACT_DUPLICATE`。
 
@@ -293,7 +293,7 @@ profile patch 示例（没有 config 段，只有身份行）：
 | 平台 | 全平台；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
 
-当前版本 `0.2.6`，24 项测试通过（`node --test test/*.test.mjs`）。
+当前版本 `0.2.7`，24 项测试通过（`node --test test/*.test.mjs`）。
 
 ## 生态与质量
 
