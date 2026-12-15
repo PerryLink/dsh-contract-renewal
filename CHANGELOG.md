@@ -2,9 +2,15 @@
 
 ## [Unreleased]
 
+## [0.2.10] - 2026-12-15
+
 ### Fixed
 
 - Docs: remove the duplicated `परिवार और आभार` section from `README-hi.md`, restoring the same 18 H2 sections as the other four languages and moving the family roster before the license. No code/API change.
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
 
 ## [0.2.9] - 2026-12-13
 
