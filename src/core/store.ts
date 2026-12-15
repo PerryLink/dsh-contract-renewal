@@ -79,6 +79,11 @@ const LOCK_RETRY_MS = 25
 
 /** Cross-process advisory lock: exclusive-create `<file>.lock`, wait, and clean stale locks. */
 async function acquireFileLock(lockPath: string): Promise<() => Promise<void>> {
+  try {
+    await mkdir(path.dirname(lockPath), { recursive: true })
+  } catch (error) {
+    throw new ContractError('E_CONTRACT_STORE_FAILED', `${lockPath}: ${String((error as Error).message)}`)
+  }
   const deadline = Date.now() + LOCK_TIMEOUT_MS
   for (;;) {
     try {

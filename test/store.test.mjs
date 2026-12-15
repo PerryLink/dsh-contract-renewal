@@ -39,6 +39,15 @@ test('ingestContract appends one JSONL record and returns the running total', as
   assert.equal(reloaded[0].created_at, '2026-11-02T12:00:00.000Z')
 })
 
+test('ingestContract creates the registry directory when it does not exist yet', async (t) => {
+  const dir = await tempDir(t)
+  const nested = path.join(dir, 'nested', 'store')
+  const store = new FileContractStore(nested)
+  const result = await ingestContract(store, contract)
+  assert.equal(result.total, 1)
+  assert.equal((await new FileContractStore(nested).load()).length, 1)
+})
+
 test('duplicate contract numbers are rejected case-insensitively', async (t) => {
   const dir = await tempDir(t)
   const store = new FileContractStore(dir)
