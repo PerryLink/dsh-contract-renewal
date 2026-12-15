@@ -279,6 +279,7 @@ Os fixtures públicos/sintéticos ficam em `samples/quickstart/`; o `ACCEPTANCE.
 - Só registro e aritmética de datas; sem analisar o corpo do contrato, sem revisão de cláusulas nem julgamento jurídico.
 - Sem aviso automático de renovação; sem e-mail, OA, CLM, assinatura eletrônica ou sistema externo.
 - JSONL somente de adição: não há atualização nem exclusão no local. Registre um número novo para uma renovação.
+- `contract_ingest` serializa no processo e usa um arquivo de lock consultivo `<registry>.lock` entre processos (espera máxima de 5 s; locks obsoletos com mais de 30 s são recuperados); timeout de lock ou falha no armazenamento lança `E_CONTRACT_STORE_FAILED`.
 - A unicidade não diferencia maiúsculas (`toUpperCase()`); acrescente um sufixo se a sua numeração diferenciar.
 - A validação do valor é não negativo, ≤ 2 casas decimais e ≤ 1e12; sem câmbio, impostos ou conversão de moeda.
 - As datas ficam limitadas aos anos 1000–9999; as janelas e `within_days` são inteiros 0–3650.
