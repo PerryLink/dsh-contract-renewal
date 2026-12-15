@@ -17,10 +17,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-contract-renewal?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-contract-renewal)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-contract-renewal/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-contract-renewal/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-contract-renewal?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-contract-renewal/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-contract-renewal?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-contract-renewal)
@@ -281,17 +281,18 @@ Public/synthetic fixtures live in `samples/quickstart/`; `ACCEPTANCE.csv` record
 - Registry and date arithmetic only; no contract body parsing, clause review or legal judgement.
 - No automatic renewal notice; no email, OA, CLM, e-signature or external system.
 - Append-only JSONL: no in-place update/delete. Register a new number for a renewal.
+- `contract_ingest` serializes in-process and uses an advisory `<registry>.lock` file across processes (5-second wait cap; stale locks older than 30 seconds are reclaimed); lock timeout or store failure raises `E_CONTRACT_STORE_FAILED`.
 - Uniqueness is case-insensitive (`toUpperCase()`); add a suffix if your numbering is case-sensitive.
 - Amount validation is non-negative, ≤ 2 decimals and ≤ 1e12; no FX, tax or currency conversion.
 - Dates are limited to years 1000–9999; windows and `within_days` are integers 0–3650.
-- CSV is RFC 4180 only; formula prefixes are not stripped. Do not open untrusted CSV in Excel.
+- Exported CSV uses RFC 4180 quoting and neutralises Excel formula prefixes with a leading `'` (plain numbers stay numeric).
 - Public/synthetic samples only; alpha/partial, not counted, not a GA or production claim.
 
 ## Compatibility
 
 | Dimension | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Platforms | All; local files only |
 | Data | No network, no model call, no upload |

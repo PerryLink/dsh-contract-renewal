@@ -207,7 +207,7 @@ export function validateContract(input: unknown): ContractInput {
     !Number.isFinite(amount) ||
     amount < 0 ||
     amount > MAX_AMOUNT ||
-    Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6
+    Number(amount.toFixed(2)) !== amount
   ) {
     throw new ContractError('E_CONTRACT_AMOUNT_INVALID', String(amount))
   }

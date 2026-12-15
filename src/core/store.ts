@@ -1,4 +1,4 @@
-import { appendFile, mkdir, readFile } from 'node:fs/promises'
+import { appendFile, mkdir, open, readFile, stat, unlink } from 'node:fs/promises'
 import path from 'node:path'
 import { ContractError, validateContract, validateRecord, type ContractInput, type ContractRecord } from './contract.js'
 
@@ -68,6 +68,68 @@ export interface IngestResult {
   total: number
 }
 
+// Serialise read-check-append inside this process. Node can interleave two
+// ingestContract calls at the load() await; without this lock both would see
+// the same pre-image and append duplicate contract numbers.
+const fileLocks = new Map<string, Promise<void>>()
+const objectLocks = new WeakMap<object, Promise<void>>()
+const LOCK_TIMEOUT_MS = 5000
+const LOCK_STALE_MS = 30_000
+const LOCK_RETRY_MS = 25
+
+/** Cross-process advisory lock: exclusive-create `<file>.lock`, wait, and clean stale locks. */
+async function acquireFileLock(lockPath: string): Promise<() => Promise<void>> {
+  const deadline = Date.now() + LOCK_TIMEOUT_MS
+  for (;;) {
+    try {
+      const handle = await open(lockPath, 'wx')
+      await handle.writeFile(JSON.stringify({ pid: process.pid, created_at: new Date().toISOString() }), 'utf8')
+      await handle.close()
+      let released = false
+      return async () => {
+        if (released) return
+        released = true
+        await unlink(lockPath).catch(() => undefined)
+      }
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code
+      if (code !== 'EEXIST') throw new ContractError('E_CONTRACT_STORE_FAILED', `${lockPath}: ${String((error as Error).message)}`)
+      try {
+        const info = await stat(lockPath)
+        if (Date.now() - info.mtimeMs > LOCK_STALE_MS) {
+          await unlink(lockPath).catch(() => undefined)
+          continue
+        }
+      } catch {
+        continue
+      }
+      if (Date.now() >= deadline) throw new ContractError('E_CONTRACT_STORE_FAILED', `timed out waiting for registry lock: ${lockPath}`)
+      await new Promise((resolve) => setTimeout(resolve, LOCK_RETRY_MS))
+    }
+  }
+}
+
+async function withStoreLock<T>(store: ContractStore, task: () => Promise<T>): Promise<T> {
+  const key = store.file
+  const previous = key !== undefined ? fileLocks.get(key) ?? Promise.resolve() : objectLocks.get(store) ?? Promise.resolve()
+  let release!: () => void
+  const gate = new Promise<void>((resolve) => { release = resolve })
+  const current = previous.then(() => gate)
+  if (key !== undefined) fileLocks.set(key, current)
+  else objectLocks.set(store, current)
+  await previous
+  try {
+    return await task()
+  } finally {
+    release()
+    if (key !== undefined) {
+      if (fileLocks.get(key) === current) fileLocks.delete(key)
+    } else if (objectLocks.get(store) === current) {
+      objectLocks.delete(store)
+    }
+  }
+}
+
 /**
  * Register one contract. Contract numbers are unique case-insensitively, so
  * `demo-001` and `DEMO-001` are the same contract and the second ingest fails
@@ -78,13 +140,20 @@ export async function ingestContract(
   input: ContractInput,
   now: Date = new Date(),
 ): Promise<IngestResult> {
-  const contract = validateContract(input)
-  const records = await store.load()
-  const key = contract.contract_no.toUpperCase()
-  if (records.some((record) => record.contract_no.toUpperCase() === key)) {
-    throw new ContractError('E_CONTRACT_DUPLICATE', contract.contract_no)
-  }
-  const record: ContractRecord = { ...contract, created_at: now.toISOString() }
-  await store.append([record])
-  return { record, total: records.length + 1 }
+  return withStoreLock(store, async () => {
+    const release = store.file === undefined ? undefined : await acquireFileLock(`${store.file}.lock`)
+    try {
+      const contract = validateContract(input)
+      const records = await store.load()
+      const key = contract.contract_no.toUpperCase()
+      if (records.some((record) => record.contract_no.toUpperCase() === key)) {
+        throw new ContractError('E_CONTRACT_DUPLICATE', contract.contract_no)
+      }
+      const record: ContractRecord = { ...contract, created_at: now.toISOString() }
+      await store.append([record])
+      return { record, total: records.length + 1 }
+    } finally {
+      await release?.()
+    }
+  })
 }

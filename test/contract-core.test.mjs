@@ -55,6 +55,8 @@ test('validateContract normalises fields and rejects bad ranges, windows and amo
   assert.throws(() => validateContract({ ...base, renewal_window_days: 1.5 }), (error) => error.code === 'E_CONTRACT_WINDOW_INVALID')
   assert.throws(() => validateContract({ ...base, renewal_window_days: 3651 }), (error) => error.code === 'E_CONTRACT_WINDOW_INVALID')
   assert.throws(() => validateContract({ ...base, amount: 1.234 }), (error) => error.code === 'E_CONTRACT_AMOUNT_INVALID')
+  assert.throws(() => validateContract({ ...base, amount: 1.005 }), (error) => error.code === 'E_CONTRACT_AMOUNT_INVALID')
+  assert.throws(() => validateContract({ ...base, amount: 2.675 }), (error) => error.code === 'E_CONTRACT_AMOUNT_INVALID')
   assert.throws(() => validateContract({ ...base, amount: -1 }), (error) => error.code === 'E_CONTRACT_AMOUNT_INVALID')
   assert.throws(() => validateContract({ ...base, contract_no: 'DEMO A/001' }), (error) => error.code === 'E_CONTRACT_NO_INVALID')
   assert.throws(() => validateContract({ ...base, owner: '' }), (error) => error.code === 'E_CONTRACT_FIELD_REQUIRED')

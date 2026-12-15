@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import os from 'node:os'
 import path from 'node:path'
 import { FileContractStore, REGISTRY_FILENAME, ingestContract } from '../lib/core/store.js'
@@ -59,4 +62,55 @@ test('a damaged registry line fails closed with E_CONTRACT_STORE_FAILED', async 
   const dir = await tempDir(t)
   await writeFile(path.join(dir, REGISTRY_FILENAME), `${JSON.stringify({ ...contract, created_at: 'x' })}\n{not json}\n`, 'utf8')
   await assert.rejects(() => new FileContractStore(dir).load(), (error) => error.code === 'E_CONTRACT_STORE_FAILED')
+})
+
+test('concurrent ingests serialize so duplicate checks and totals stay consistent', async (t) => {
+  const dir = await tempDir(t)
+  const store = new FileContractStore(dir)
+  const results = await Promise.allSettled([
+    ingestContract(store, contract),
+    ingestContract(store, { ...contract }),
+  ])
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1)
+  assert.equal(results.filter((r) => r.status === 'rejected' && r.reason?.code === 'E_CONTRACT_DUPLICATE').length, 1)
+  assert.equal((await store.load()).length, 1)
+
+  const dir2 = await tempDir(t)
+  const store2 = new FileContractStore(dir2)
+  const totals = await Promise.all([
+    ingestContract(store2, contract),
+    ingestContract(store2, { ...contract, contract_no: 'DEMO-STORE-002' }),
+  ])
+  assert.deepEqual(totals.map((r) => r.total).sort(), [1, 2])
+  assert.equal((await store2.load()).length, 2)
+})
+
+test('registry file lock is removed and stale locks are recovered', async (t) => {
+  const dir = await tempDir(t)
+  const store = new FileContractStore(dir)
+  const lockPath = path.join(dir, `${REGISTRY_FILENAME}.lock`)
+  await writeFile(lockPath, 'stale lock', 'utf8')
+  const old = new Date(Date.now() - 120_000)
+  await utimes(lockPath, old, old)
+  await ingestContract(store, contract)
+  assert.equal((await store.load()).length, 1)
+  await assert.rejects(() => access(lockPath))
+})
+
+const execFileAsync = promisify(execFile)
+
+test('two processes racing to register the same contract yield exactly one row', async (t) => {
+  const dir = await tempDir(t)
+  const storeModule = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../lib/core/store.js')
+  const worker = `import { FileContractStore, ingestContract } from ${JSON.stringify(pathToFileURL(storeModule).href)}; const store = new FileContractStore(${JSON.stringify(dir)}); try { await ingestContract(store, ${JSON.stringify(contract)}); process.stdout.write('OK') } catch (error) { process.stderr.write(String(error?.code ?? error)); process.exit(1) }`
+  const results = await Promise.allSettled([
+    execFileAsync(process.execPath, ['--input-type=module', '-e', worker]),
+    execFileAsync(process.execPath, ['--input-type=module', '-e', worker]),
+  ])
+  const fulfilled = results.filter((result) => result.status === 'fulfilled')
+  const rejected = results.filter((result) => result.status === 'rejected')
+  assert.equal(fulfilled.length, 1)
+  assert.equal(rejected.length, 1)
+  assert.equal(rejected[0].reason.stderr.includes('E_CONTRACT_DUPLICATE'), true)
+  assert.equal((await new FileContractStore(dir).load()).length, 1)
 })

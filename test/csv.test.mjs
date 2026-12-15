@@ -25,3 +25,9 @@ test('parseCsv handles CRLF, a BOM and trailing empty lines without inventing ro
   ])
   assert.throws(() => parseCsv('a,"unterminated'), /unterminated quoted field/)
 })
+
+test('toCsv neutralizes formula prefixes but keeps plain numbers', () => {
+  assert.equal(toCsv([['=1+1']]), "'=1+1\n")
+  assert.equal(toCsv([['@cmd']]), "'@cmd\n")
+  assert.equal(toCsv([['-1.5']]), '-1.5\n')
+})
