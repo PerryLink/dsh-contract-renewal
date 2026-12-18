@@ -12,7 +12,7 @@
 
 Una herramienta de registro de vencimientos de contratos puramente local para DeepSeek Harness: siete campos por fila, tres grupos mutuamente excluyentes y los días restantes de un vistazo — solo aritmética de fechas y registro, sin analizar el texto del contrato, sin recordatorios y sin red.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -295,7 +295,7 @@ Los fixtures públicos/sintéticos están en `samples/quickstart/`; `ACCEPTANCE.
 | Plataformas | Todas; solo archivos locales |
 | Datos | Sin red, sin llamadas al modelo, sin subidas |
 
-Versión actual `0.2.10`, 29 pruebas en verde (`node --test test/*.test.mjs`).
+Versión actual `0.2.11`, 29 pruebas en verde (`node --test test/*.test.mjs`).
 
 ## Ecosistema y calidad
 
