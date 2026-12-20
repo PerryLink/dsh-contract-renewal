@@ -295,7 +295,7 @@ Os fixtures públicos/sintéticos ficam em `samples/quickstart/`; o `ACCEPTANCE.
 | Plataformas | Todas; apenas arquivos locais |
 | Dados | Sem rede, sem chamada de modelo, sem upload |
 
-Versão atual `0.2.11`, 29 testes passando (`node --test test/*.test.mjs`).
+Versão atual `0.2.12`, 29 testes passando (`node --test test/*.test.mjs`).
 
 ## Ecossistema e qualidade
 
