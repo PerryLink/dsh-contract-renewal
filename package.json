@@ -23,6 +23,7 @@
     "TROUBLESHOOTING.md",
     "samples",
     "docs/assets",
+    "docs/*.md",
     "screenshots.json",
     "CHANGELOG.md",
     "LICENSE",
