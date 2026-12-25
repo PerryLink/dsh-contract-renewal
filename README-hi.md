@@ -9,7 +9,7 @@
 ![dsh-contract-renewal tool result card in DeepSeek Harness Web UI](docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -85,7 +85,7 @@ Register these 5 contracts, project expired, renewal-window, and expiring-within
 
 ## संगतता
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25` (शून्य रनटाइम निर्भरताएँ)
 - **Peer Dependencies**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`
 
