@@ -33,7 +33,10 @@ dsh plugin --profile <profile> add dsh-contract-renewal
 2. 验证挂载并运行自带样例核对金标：
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-contract-renewal
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-contract-renewal
 node samples/quickstart/run.mjs --check
 ```
 

@@ -34,6 +34,8 @@ dsh plugin --profile <profile> add dsh-contract-renewal
 
 ```sh
 dsh --profile <profile> --dump-config | grep dsh-contract-renewal
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-contract-renewal
 node samples/quickstart/run.mjs --check
 ```
 
