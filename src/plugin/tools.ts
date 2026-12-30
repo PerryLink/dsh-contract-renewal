@@ -80,7 +80,7 @@ export function createTools(deps: ToolDeps) {
   const ingest = defineTool({
     name: 'contract_ingest',
     description:
-      'Register one contract (number, counterparty, start/end dates, renewal window days, owner, amount) in $DSH_HOME/storages/dsh-contract-renewal/contracts.jsonl. Dates are strict ISO YYYY-MM-DD; duplicate contract numbers fail with E_CONTRACT_DUPLICATE.',
+      'Register one contract (number, counterparty, start/end dates, renewal window days, owner, amount) in $DSH_HOME/storages/dsh-contract-renewal/contracts.jsonl. Dates are strict ISO YYYY-MM-DD…',
     parameters: inputProperties,
     output: {
       schema: {
@@ -112,7 +112,7 @@ export function createTools(deps: ToolDeps) {
   const upcoming = defineTool({
     name: 'contract_upcoming',
     description:
-      'List contracts as of a given ISO date in three mutually exclusive groups: already expired, inside the renewal window, and due within N days but not yet in the window. Returns remaining days per contract. Defaults: as_of = today (UTC), within_days = 90.',
+      'List contracts as of a given ISO date in three mutually exclusive groups: already expired, inside the renewal window, and due within N days but not yet in the window. Returns remaining days per…',
     parameters: {
       as_of: { type: 'string' },
       within_days: { type: 'number' },
@@ -135,6 +135,7 @@ export function createTools(deps: ToolDeps) {
           `as of ${value.as_of}: ${value.counts.expired} expired / ${value.counts.in_renewal_window} in renewal window / ${value.counts.expiring_soon} within ${value.within_days}d`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const records = await store.load()
       return upcomingContracts(records, args.as_of ?? todayIso(clock()), args.within_days ?? DEFAULT_WITHIN_DAYS)
@@ -144,7 +145,7 @@ export function createTools(deps: ToolDeps) {
   const report = defineTool({
     name: 'contract_report',
     description:
-      'Export every registered contract plus its days_left/status at as_of to $DSH_HOME/storages/dsh-contract-renewal/exports/<filename>.csv. Returns path, sha256, row count and bytes. Filenames are single safe components; traversal is rejected with E_CONTRACT_PATH_INVALID.',
+      'Export every registered contract plus its days_left/status at as_of to $DSH_HOME/storages/dsh-contract-renewal/exports/<filename>.csv. Returns path, sha256, row count and bytes. Filenames are…',
     parameters: {
       as_of: { type: 'string' },
       within_days: { type: 'number' },
