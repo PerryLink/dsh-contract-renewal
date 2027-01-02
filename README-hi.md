@@ -2,14 +2,14 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[简体中文](README.md) | [English](README-en.md) | [Español](README-es.md) | [Português](README-pt.md) | हिन्दी
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 **DeepSeek Harness के लिए पूरी तरह ऑफ़लाइन अनुबंध समाप्ति और नवीनीकरण-विंडो ट्रैकर: 7-फ़ील्ड अनुबंधों को अपेंड-ओनली रूप से पंजीकृत करता है, UTC तिथि के अनुसार परस्पर अनन्य समाप्त / नवीनीकरण-विंडो / शीघ्र-समाप्त समूहों में वर्गीकृत करता है और SHA-256 सत्यापित CSV निर्यात करता है।**
 
 ![dsh-contract-renewal tool result card in DeepSeek Harness Web UI](docs/assets/dsh-contract-renewal-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC डिफ़ॉल्ट मोड समर्थित) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -87,8 +87,8 @@ Register these 5 contracts, project expired, renewal-window, and expiring-within
 
 ## संगतता
 
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (शून्य रनटाइम निर्भरताएँ)
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC डिफ़ॉल्ट मोड समर्थित)
+- **Node.js**: `^24.22.3 || >=26.13.1` (शून्य रनटाइम निर्भरताएँ)
 - **Peer Dependencies**: `@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`
 
 ## विस्तार और उन्नत उपयोग
